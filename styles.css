@@ -1,0 +1,444 @@
+/* ==========================================================================
+   Palette (coolors.co/ffffff-ffcad4-b0d0d3-c08497-f7af9d)
+   ========================================================================== */
+:root {
+  --white:      #ffffff;
+  --pink:       #ffcad4;
+  --teal:       #b0d0d3;
+  --mauve:      #c08497;
+  --peach:      #f7af9d;
+
+  --text-dark:  #5c3d47;
+  --shadow:     rgba(192, 132, 151, 0.25);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Comfortaa', 'Trebuchet MS', 'Segoe UI', Verdana, sans-serif;
+  background: var(--white);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ==========================================================================
+   Floating blurry background dots
+   ========================================================================== */
+.bg-dots {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.dot {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(30px);
+  opacity: 0.55;
+  animation: float 18s ease-in-out infinite;
+}
+
+.dot-1 { width: 220px; height: 220px; background: var(--pink);  top: 8%;  left: 10%; animation-duration: 20s; }
+.dot-2 { width: 160px; height: 160px; background: var(--teal);  top: 60%; left: 5%;  animation-duration: 16s; animation-delay: -3s; }
+.dot-3 { width: 260px; height: 260px; background: var(--peach); top: 30%; left: 75%; animation-duration: 22s; animation-delay: -6s; }
+.dot-4 { width: 140px; height: 140px; background: var(--mauve); top: 75%; left: 65%; animation-duration: 14s; animation-delay: -2s; }
+.dot-5 { width: 180px; height: 180px; background: var(--pink);  top: 45%; left: 40%; animation-duration: 19s; animation-delay: -8s; }
+.dot-6 { width: 120px; height: 120px; background: var(--teal);  top: 5%;  left: 55%; animation-duration: 15s; animation-delay: -5s; }
+.dot-7 { width: 200px; height: 200px; background: var(--peach); top: 85%; left: 20%; animation-duration: 21s; animation-delay: -10s; }
+.dot-8 { width: 150px; height: 150px; background: var(--mauve); top: 20%; left: 90%; animation-duration: 17s; animation-delay: -4s; }
+
+@keyframes float {
+  0%   { transform: translate(0, 0) scale(1); }
+  25%  { transform: translate(30px, -40px) scale(1.1); }
+  50%  { transform: translate(-20px, 30px) scale(0.95); }
+  75%  { transform: translate(-40px, -20px) scale(1.05); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+/* ==========================================================================
+   Entrance animations
+   ========================================================================== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 1s ease-out both;
+}
+
+.fade-up {
+  opacity: 0;
+  animation: fadeUp 0.9s ease-out both;
+}
+
+/* Staggered entrance for initial sections in view */
+.fade-up.in-view {
+  opacity: 0;
+  animation: fadeUp 0.9s ease-out forwards;
+}
+
+.section:nth-of-type(1) { animation-delay: 0.15s; }
+.section:nth-of-type(2) { animation-delay: 0.3s; }
+.section:nth-of-type(3) { animation-delay: 0.45s; }
+.section:nth-of-type(4) { animation-delay: 0.6s; }
+.section:nth-of-type(5) { animation-delay: 0.75s; }
+.section:nth-of-type(6) { animation-delay: 0.9s; }
+
+/* ==========================================================================
+   Sticky Nav Bar
+   ========================================================================== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2.5rem;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--pink);
+  box-shadow: 0 4px 20px var(--shadow);
+}
+
+.nav-logo {
+  font-family: 'Nerko One', 'Comfortaa', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--mauve);
+  letter-spacing: 0.5px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Comfortaa', sans-serif;
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 600;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+  background: var(--pink);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+.section {
+  margin-bottom: 5rem;
+  scroll-margin-top: 6rem;
+}
+
+.section-title {
+  font-family: 'Nerko One', 'Comfortaa', sans-serif;
+  font-weight: 400;
+  text-align: center;
+  font-size: 2.6rem;
+  color: var(--mauve);
+  margin-bottom: 2.5rem;
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 70px;
+  height: 5px;
+  background: linear-gradient(90deg, var(--pink), var(--peach));
+  border-radius: 999px;
+  margin: 0.6rem auto 0;
+}
+
+/* ==========================================================================
+   Card format (shared)
+   ========================================================================== */
+.card {
+  background: var(--white);
+  border-radius: 28px;
+  box-shadow: 0 10px 30px var(--shadow);
+  border: 3px solid var(--pink);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px var(--shadow);
+}
+
+/* ==========================================================================
+   About Section
+   ========================================================================== */
+.about-card {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.about-photo {
+  flex-shrink: 0;
+}
+
+.photo-placeholder {
+  font-family: 'Comfortaa', sans-serif;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink), var(--peach));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--white);
+  font-weight: 700;
+  border: 4px dashed var(--white);
+  box-shadow: 0 0 0 4px var(--mauve);
+}
+
+.about-content {
+  flex: 1;
+  min-width: 260px;
+}
+
+.about-content h1 {
+  font-family: 'Nerko One', 'Comfortaa', sans-serif;
+  font-weight: 400;
+  font-size: 2.2rem;
+  margin-bottom: 0.8rem;
+  color: var(--text-dark);
+}
+
+.highlight {
+  color: var(--mauve);
+}
+
+.bio {
+  font-family: 'Comfortaa', sans-serif;
+  line-height: 1.7;
+  margin-bottom: 1.4rem;
+  color: var(--text-dark);
+}
+
+.about-content h3 {
+  font-family: 'Dawning of a New Day', cursive;
+  font-size: 1.7rem;
+  font-weight: 400;
+  color: var(--mauve);
+  margin: 1rem 0 0.4rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.tag {
+  font-family: 'Comfortaa', sans-serif;
+  background: var(--teal);
+  color: var(--white);
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: transform 0.25s ease;
+}
+
+.tag:hover {
+  transform: scale(1.08) rotate(-2deg);
+}
+
+.tag-alt {
+  background: var(--peach);
+}
+
+/* ==========================================================================
+   Projects Section
+   ========================================================================== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.project-card {
+  padding: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.project-thumb {
+  font-family: 'Comfortaa', sans-serif;
+  height: 150px;
+  border-radius: 18px;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--teal),
+    var(--teal) 10px,
+    var(--pink) 10px,
+    var(--pink) 20px
+  );
+  opacity: 0.85;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-weight: 700;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.25);
+}
+
+.project-title {
+  font-family: 'Dawning of a New Day', cursive;
+  color: var(--mauve);
+  font-size: 2rem;
+}
+
+.project-desc {
+  font-family: 'Comfortaa', sans-serif;
+  line-height: 1.5;
+  font-size: 0.9rem;
+  flex: 1;
+}
+
+.project-link {
+  font-family: 'Comfortaa', sans-serif;
+  align-self: flex-start;
+  text-decoration: none;
+  color: var(--white);
+  background: var(--mauve);
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.project-link:hover {
+  background: var(--peach);
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   Contact Section
+   ========================================================================== */
+.contact-card {
+  padding: 2.5rem;
+  text-align: center;
+}
+
+.contact-intro {
+  font-family: 'Dawning of a New Day', cursive;
+  margin-bottom: 1.8rem;
+  font-size: 1.8rem;
+  color: var(--mauve);
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.contact-item {
+  font-family: 'Comfortaa', sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--text-dark);
+  background: var(--pink);
+  padding: 0.8rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px var(--shadow);
+}
+
+.contact-item:hover {
+  background: var(--teal);
+  color: var(--white);
+  transform: translateY(-4px) scale(1.05);
+}
+
+.contact-icon {
+  font-size: 1.2rem;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer {
+  font-family: 'Comfortaa', sans-serif;
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--mauve);
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 640px) {
+  .navbar {
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: 1rem;
+  }
+
+  .nav-links {
+    gap: 1rem;
+  }
+
+  .about-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-content h3 {
+    margin-top: 1rem;
+  }
+
+  .tags {
+    justify-content: center;
+  }
+}
